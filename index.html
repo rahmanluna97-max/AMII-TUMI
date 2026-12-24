@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>A THOUSAND WAVES — LUMO × DEEP</title>
+<style>
+:root{--bg:#071321;--panel:rgba(9,24,41,.82);--line:#a9c5df44;--gold:#efd29a;--silver:#e2edf8;--muted:#9eb1c7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--silver);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#bgglow{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,#1b3857,#0a1b2e 48%,#040a12 100%)}
+header{position:fixed;z-index:30;top:0;left:0;right:0;height:62px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#06111feF,transparent);backdrop-filter:blur(8px)}
+.brand{font:11px Arial,sans-serif;letter-spacing:.22em}.brand span{color:var(--gold)}.headActions{display:flex;gap:8px}.smallBtn,.pillBtn{border:1px solid var(--line);background:#0b2035c9;color:var(--silver);padding:9px 13px;border-radius:30px;font:10px Arial,sans-serif;letter-spacing:.12em}
+#hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:100px 20px 50px}
+.heroText{position:relative;z-index:4}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(2.8rem,9vw,7.2rem);line-height:.9;letter-spacing:.07em;margin:20px 0 15px;text-shadow:0 12px 40px #000}.tagline{font:11px Arial,sans-serif;letter-spacing:.2em;color:#c1d1e2}
+.goldBtn{border:1px solid #f2d59c;background:linear-gradient(120deg,#f0d59f,#b89a67);color:#142033;padding:14px 23px;border-radius:30px;font:11px Arial,sans-serif;letter-spacing:.14em;margin-top:28px;box-shadow:0 0 30px #efd29a33;transition:.25s}.goldBtn:hover{transform:translateY(-3px);box-shadow:0 0 45px #efd29a66}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.heroFallback{position:absolute;bottom:0;left:0;right:0;height:36%;background:repeating-linear-gradient(174deg,transparent 0 30px,#b7d6e51c 31px 33px),linear-gradient(#143650,#071321);border-radius:50% 50% 0 0/12% 12% 0 0}
+#experience{display:none;min-height:100vh;padding:92px 4vw 60px}
+.layout{max-width:1250px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr);gap:22px;align-items:start}
+.visual{position:sticky;top:82px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#081727;box-shadow:0 22px 65px #0007}
+#world{width:100%;height:min(65vh,590px);min-height:340px;display:block;touch-action:pan-y}
+.visualFoot{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.12em;background:#071321}
+.story{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(20px,3vw,34px);backdrop-filter:blur(14px)}
+.chapterMeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.16em}
+.progress{height:2px;background:#ffffff1b;margin:17px 0 28px}.progress i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.chapterSub{color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,3.1rem);font-weight:normal;line-height:1.05;margin:12px 0 20px}
+.storyText{font-size:1.05rem;line-height:1.85;color:#d3e0ed}.storyText p{margin:0 0 14px}.quote{border-left:2px solid var(--gold);padding:4px 0 4px 15px;color:var(--gold);font-style:italic;margin:20px 0;line-height:1.7}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.next{background:var(--gold);color:#122033;border:0}.outline{background:#0d2338;color:var(--silver);border:1px solid var(--line)}.controls button{padding:11px 14px;border-radius:30px;font:10px Arial,sans-serif;letter-spacing:.12em}
+.featureRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.featureRow button{font:10px Arial,sans-serif;letter-spacing:.08em;padding:9px 12px;border:1px solid #e6d09a55;color:#e9d7b4;background:#10253a;border-radius:20px}
+.featurePanel{display:none;margin-top:14px;padding:16px;border:1px solid #e7ce9666;background:#102338;border-radius:12px;color:#dce7f2;line-height:1.7}.featurePanel.show{display:block;animation:appear .5s both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.letter{white-space:pre-line;line-height:2;color:#f3e5ca;font-size:1.05rem}.finale{text-align:center;padding:25px 10px}.finale strong{display:block;color:var(--gold);font-size:clamp(1.7rem,5vw,3.2rem);margin-top:25px}
+#passwordGate{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 35%,#1b3857,#050b13 72%);display:grid;place-items:center;padding:20px}
+.gate{width:min(420px,100%);padding:34px 26px;text-align:center;background:#081827ed;border:1px solid var(--line);border-radius:20px;box-shadow:0 25px 90px #0009}.gate h2{letter-spacing:.15em}.gate p{color:var(--muted);font:12px/1.7 Arial,sans-serif}.gate input{width:100%;padding:13px;background:#071321;color:white;border:1px solid var(--line);border-radius:8px;margin:10px 0}.gate .goldBtn{width:100%;margin-top:8px}.error{color:#ffb6a5!important;min-height:16px}
+#chapterModal{position:fixed;z-index:60;inset:0;background:#020810d9;display:none;place-items:center;padding:20px}.modalBox{width:min(560px,100%);max-height:80vh;overflow:auto;padding:24px;background:#0b1d30;border:1px solid var(--line);border-radius:18px}.modalBox h3{font-weight:normal;letter-spacing:.12em}.chapterList{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterList button{padding:12px;text-align:left;border:1px solid var(--line);background:#10263b;color:#dce8f4;border-radius:8px;font-size:11px}.closeModal{float:right}
+#toast{position:fixed;z-index:70;bottom:22px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid var(--line);border-radius:25px;background:#10263beF;color:#e8eff8;font:11px Arial,sans-serif;opacity:0;pointer-events:none;transition:.3s}#toast.show{opacity:1}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.visual{position:relative;top:auto}#world{height:48vh;min-height:290px}.story{padding:22px}#experience{padding:80px 4vw 40px}}
+@media(max-width:440px){.chapterList{grid-template-columns:1fr}.headActions .smallBtn{padding:8px}.brand{font-size:9px}#world{height:42vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="bgglow"></div>
+<header><div class="brand">LUMO <span>×</span> DEEP</div><div class="headActions"><button class="smallBtn" id="mapBtn">JOURNEY MAP</button><button class="smallBtn" id="chaptersBtn">CHAPTERS <span id="count">00/10</span></button></div></header>
+<section id="hero">
+ <canvas id="heroCanvas"></canvas><div class="heroFallback"></div>
+ <div class="heroText"><div class="eyebrow">A story beyond the horizon</div><h1>A THOUSAND<br>WAVES</h1><div class="tagline">LUMO × DEEP · TWO CHARACTERS. ONE JOURNEY.</div><button class="goldBtn" id="start">BEGIN THE JOURNEY</button></div>
+</section>
+<section id="experience">
+ <div class="layout">
+  <div class="visual"><canvas id="world"></canvas><div class="visualFoot"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span id="weatherLabel">CALM OCEAN</span></div></div>
+  <article class="story">
+   <div class="chapterMeta"><span id="chapterNumber">CHAPTER 01 / 10</span><span>A THOUSAND WAVES</span></div><div class="progress"><i id="progressBar" style="width:10%"></i></div>
+   <div class="chapterSub" id="chapterSub"></div><h2 id="chapterTitle"></h2><div class="storyText" id="storyText"></div><div class="quote" id="quote"></div>
+   <div class="featureRow" id="features"></div><div class="featurePanel" id="featurePanel"></div>
+   <div class="controls"><button class="outline" id="prev">PREVIOUS</button><button class="next" id="next">NEXT CHAPTER</button></div>
+   <div class="featurePanel" id="teluguPanel"><div class="letter" id="teluguLetter"></div><div class="finale"><strong>I Love YOUUUU DEEEP ♡</strong><small>— LUMO</small></div></div>
+  </article>
+ </div>
+</section>
+<div id="chapterModal"><div class="modalBox"><button class="smallBtn closeModal" id="closeModal">CLOSE</button><h3>CHOOSE YOUR CHAPTER</h3><div class="chapterList" id="chapterList"></div></div></div>
+<div id="toast"></div>
+<div id="passwordGate"><div class="gate"><div class="eyebrow">A private little journey</div><h2>A THOUSAND WAVES</h2><p>Some journeys begin with a question.<br>Enter the key to open this story.</p><input id="password" type="password" placeholder="Enter password" autocomplete="off"><button class="goldBtn" id="unlock">OPEN THE JOURNEY</button><p class="error" id="error"></p><p style="font-size:10px">This is a simple welcome gate, not secure encryption.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const chapters=[
+{title:"THE FIRST WAVE",sub:"Every journey begins somewhere",weather:"CALM OCEAN",text:["The ocean was quiet beneath a wide silver moon. A little wooden boat waited near the shore.","LUMO stepped aboard first. DEEP followed. Their names rested on the boat like two small promises to care for the journey—not to control where it must go.","The horizon was wide. The beginning did not need to be perfect. It only needed honesty, patience, and a willingness to learn."],quote:"A beginning is not a guarantee. It is an invitation to try.",features:["Meet LUMO","Meet DEEP","Look at the stars"]},
+{title:"TWO DIFFERENT MINDS",sub:"Two people, two ways of seeing",weather:"GENTLE BREEZE",text:["LUMO and DEEP did not always see the sea in the same way. One noticed the stars; the other studied the waves.","They asked questions. Sometimes they disagreed. They learned that understanding does not mean thinking exactly alike. It means listening carefully enough to understand what the other person is trying to say.","Neither had to disappear to make room for the other. There was space for both voices."],quote:"Different thoughts can share one conversation.",features:["LUMO's thought","DEEP's thought","A small reminder"]},
+{title:"THE MEANING OF A BOAT",sub:"A boat is made for a journey",weather:"OPEN SEA",text:["DEEP wondered: “If the boat is safe at the shore, why take it into the ocean? What if it sinks?”","LUMO answered: “A boat should be cared for, checked, and respected. But keeping it locked away forever would mean never discovering what it can do. We do not ignore risk; we prepare for it.”","A boat is not only wood floating on water. It is a way to move, explore, and learn. A journey should never ask anyone to abandon their own judgement."],quote:"Care makes a journey wiser. Fear alone cannot guide it.",features:["Why not lock the boat?","What if it sinks?","The boat's purpose"]},
+{title:"BEFORE THE STORM",sub:"Preparation is part of trust",weather:"STORM APPROACHING",text:["The wind changed. Clouds gathered beyond the horizon. LUMO checked the lantern while DEEP looked over the sail and the route.","They talked about what they would do if the weather became difficult. They agreed to speak clearly, share responsibility, and ask for help when needed.","Trust was not pretending that nothing could go wrong. Trust was being honest about what might go wrong."],quote:"Trust is not the absence of questions. It is the courage to ask them.",features:["Check the lantern","Check the sail","Choose a safe route"]},
+{title:"A THOUSAND WAVES",sub:"The storm arrives",weather:"THUNDERSTORM",text:["The sky darkened. Rain crossed the sea and the waves rose around the boat. A flash of lightning lit the clouds.","LUMO held the lantern steady. DEEP guided the boat through the changing water. They took turns, listened, and made careful choices. Neither had to carry everything alone.","The storm was powerful, but panic did not have to make their decisions. They focused on the next safe step, then the next."],quote:"A difficult moment is something to face carefully—not a test of who can suffer the most.",features:["Hold the lantern","Guide the boat","A message in a bottle"]},
+{title:"WHAT REMAINS",sub:"Repair is also a kind of courage",weather:"AFTER THE STORM",text:["When the storm passed, the boat had scratches. One part of the sail needed repair. The journey had changed, and pretending otherwise would not help.","They stopped somewhere safe. They checked the damage, repaired what they could, and understood that some things need time or outside help.","The boat did not have to look untouched to be worth caring for. Neither person had to fix everything alone."],quote:"Being damaged is not the same as being beyond repair.",features:["Inspect the boat","Repair the sail","What if it cannot be repaired?"]},
+{title:"THE LIGHTHOUSE",sub:"A light is guidance, not a command",weather:"MISTY COAST",text:["Through the mist, a lighthouse appeared. Its beam crossed the water again and again.","It did not pull the boat by force. It simply helped them see the coast and choose their direction. LUMO and DEEP understood that guidance should make a person more able to choose—not less.","They could pause, change their route, or ask someone experienced for help. A safe journey allowed room for sensible decisions."],quote:"Good guidance helps us find our own way.",features:["Light the lantern","Read the map","Find the coast"]},
+{title:"UNDER THE SHUKTARA",sub:"A quiet message beneath the stars",weather:"STARLIT NIGHT",text:["That night, the clouds opened. One bright star appeared above the quiet sea—the Shuktara.","LUMO said, “A star can remind us of something important, even from far away. It does not need to own the sky to shine in it.”","DEEP listened. The silence between them felt peaceful, because neither had to guess. They could ask, answer, and speak honestly."],quote:"What matters should be said clearly, not hidden inside assumptions.",features:["Find Shuktara","Open a hidden note","Make a wish"]},
+{title:"A NEW HORIZON",sub:"The next day is not the same as yesterday",weather:"GOLDEN MORNING",text:["Morning spread gold across the water. The boat moved toward a new horizon, carrying the marks of the storm and the lessons they had learned.","They knew that every future wave would not be easy. They also knew they could pause, communicate, change plans, and make thoughtful choices.","A journey was not measured by never struggling. It was measured by what they learned and how carefully they chose to continue."],quote:"A new beginning does not erase the past. It lets us use what we learned.",features:["Watch the sunrise","Read the journey map","One last message"]},
+{title:"A THOUSAND WAVES",sub:"A letter from LUMO",weather:"THE QUIET HARBOR",text:["The boat reached a quiet harbour beneath the stars. LUMO placed a sealed letter beside the lantern.","“DEEP, every question you asked mattered. I did not want to answer with perfect promises. I wanted to answer with honesty: a journey needs care, freedom, communication, and effort from both sides.”","“We can value a journey without pretending we control the sea. We can care for the boat, repair what is repairable, and choose a safer route when we need one.”"],quote:"Some stories are not about avoiding every wave. They are about learning how to meet them.",features:["Open the Telugu letter","Read the final note"]}
+];
+const letter=`డీప్,
+
+నీ పడవ గురించి నువ్వు అడిగిన ప్రతి ప్రశ్నను నేను శ్రద్ధగా ఆలోచించాను.
+
+పడవ మునిగిపోతుందేమో అనే భయం సహజమే. అందుకే దాన్ని జాగ్రత్తగా చూసుకోవాలి, ప్రయాణానికి ముందు సిద్ధం కావాలి. కానీ భయం ఒక్కటే మన దారిని నిర్ణయించకూడదు.
+
+పడవను ఒడ్డునే బంధించి ఉంచితే అది ప్రయాణించలేడు. అదే సమయంలో, సముద్రంలోకి వెళ్లడం అంటే ప్రమాదాలను పట్టించుకోకపోవడం కాదు. మనం పరిస్థితిని అర్థం చేసుకుని, అవసరమైతే ఆగి, దారి మార్చుకుని, సహాయం తీసుకోవచ్చు.
+
+ఎప్పుడైనా తుఫాను వస్తే, పడవ దెబ్బతినవచ్చు. అప్పుడు దాన్ని పరిశీలించి, బాగు చేయగలిగినదాన్ని బాగు చేసుకోవాలి. ప్రతి సమస్యను ఒక్కరే పరిష్కరించాల్సిన అవసరం లేదు. ఇద్దరి మాటలు, ప్రయత్నం, బాధ్యత ముఖ్యం.
+
+నమ్మకం అంటే ఎప్పుడూ భయం ఉండకపోవడం కాదు. భయం ఉన్నప్పుడు కూడా నిజాయితీగా మాట్లాడటం, ఒకరి మాట మరొకరు వినడం, సరైన నిర్ణయం తీసుకోవడం.
+
+మన ప్రయాణం ఎప్పుడూ ఒకేలా ఉండదు. ప్రశాంతమైన రోజులు ఉంటాయి, అలలు ఎక్కువగా ఉండే రోజులు కూడా ఉంటాయి. కానీ మనం ఒకరినొకరు గౌరవిస్తూ, మన స్వంత ఆలోచనలను కూడా గౌరవిస్తూ ముందుకు సాగవచ్చు.
+
+నీ ప్రశ్నలకు సమాధానం చెప్పాలని మాత్రమే ఈ చిన్న ప్రపంచాన్ని తయారు చేయలేదు. నీ ఆలోచనలు నాకు ముఖ్యమని, ప్రతి ప్రయాణానికి శ్రద్ధ మరియు అర్థం అవసరమని చెప్పడానికి ఇది ఒక చిన్న ప్రయత్నం.
+
+జాగ్రత్తగా ఉండు, నీ కలలను కొనసాగించు. నీ ప్రయాణానికి వెలుగు దొరకాలని కోరుకుంటున్నాను.
+
+— LUMO`;
+let current=0,scene=null,renderer=null,camera=null,boat=null,water=null,stormClouds=[],characters=[],starGroup=null,moon=null,clock=null,drag={on:false,x:0,y:0,rx:0,ry:0},toastTimer;
+const $=id=>document.getElementById(id);
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function start(){ $('hero').style.display='none';$('experience').style.display='block';init3D();showChapter(0);window.scrollTo(0,0)}
+$('start').onclick=start;
+function unlock(){if($('password').value==='BOAT will never Sink'){$('passwordGate').style.display='none'}else $('error').textContent='That password does not match. Try again.'}
+$('unlock').onclick=unlock;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function makeMat(color,rough=.75,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
+function init3D(){
+ if(renderer)return;
+ const canvas=$('world');
+ if(!window.THREE){canvas.style.display='none';$('weatherLabel').textContent='3D LIBRARY NOT AVAILABLE — STORY MODE';return}
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x071626);scene.fog=new THREE.FogExp2(0x10283c,.022);
+ camera=new THREE.PerspectiveCamera(48,canvas.clientWidth/canvas.clientHeight,.1,300);camera.position.set(0,5.8,13);
+ clock=new THREE.Clock();
+ scene.add(new THREE.HemisphereLight(0xbad8f5,0x172337,1.7));
+ const moonLight=new THREE.DirectionalLight(0xd6e7ff,2.2);moonLight.position.set(-5,10,4);moonLight.castShadow=true;scene.add(moonLight);
+ const fill=new THREE.PointLight(0xf1d39a,18,30);fill.position.set(4,5,-3);scene.add(fill);
+ // Ocean plane with animated vertex waves
+ const geo=new THREE.PlaneGeometry(100,100,110,110);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;
+ water=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x123d59,roughness:.34,metalness:.25,wireframe:false}));water.position.y=-.3;water.receiveShadow=true;scene.add(water);water.userData.base=pos.array.slice();
+ // Moon
+ moon=new THREE.Mesh(new THREE.SphereGeometry(1.05,32,24),new THREE.MeshStandardMaterial({color:0xe8eff7,emissive:0x8098b6,emissiveIntensity:.35,roughness:.7}));moon.position.set(6,7,-14);scene.add(moon);
+ const moonGlow=new THREE.PointLight(0xb9d7ff,30,45);moonGlow.position.copy(moon.position);scene.add(moonGlow);
+ // Stars
+ starGroup=new THREE.Group();for(let i=0;i<250;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(Math.random()*.025+.012,6,6),new THREE.MeshBasicMaterial({color:i%5===0?0xf3d7a3:0xdceaff}));s.position.set((Math.random()-.5)*75,Math.random()*22+2,-Math.random()*65);starGroup.add(s)}scene.add(starGroup);
+ // Lighthouse on distant island
+ const island=new THREE.Mesh(new THREE.CylinderGeometry(3.5,5,1.2,32),makeMat(0x243a4a));island.position.set(-15,.0,-25);scene.add(island);
+ const tower=new THREE.Mesh(new THREE.CylinderGeometry(.55,.9,7,12),makeMat(0xc7cbd0));tower.position.set(-15,4,-25);scene.add(tower);
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.85,1.2,12),makeMat(0x9d6f55));cap.position.set(-15,8.1,-25);scene.add(cap);
+ const beam=new THREE.SpotLight(0xffe5b0,70,55,Math.PI/8,.4,1.2);beam.position.set(-15,7.6,-25);beam.target.position.set(5,1,-18);scene.add(beam,beam.target);scene.userData.beam=beam;
+ // Boat group
+ boat=new THREE.Group();scene.add(boat);boat.position.set(0,.15,0);
+ const hull=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.45,6,8,1,false),makeMat(0x815631));hull.rotation.z=Math.PI/2;hull.scale.set(1,.43,1);hull.position.y=.1;hull.castShadow=true;boat.add(hull);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(5.6,.22,2.1),makeMat(0xb78654));deck.position.y=.5;deck.castShadow=true;boat.add(deck);
+ for(let i=0;i<7;i++){let plank=new THREE.Mesh(new THREE.BoxGeometry(.035,.025,1.9),makeMat(0x4c3425));plank.position.set(-2.4+i*.8,.63,0);boat.add(plank)}
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,6,8),makeMat(0x68472d));mast.position.set(-.3,3.5,0);boat.add(mast);
+ const sail=new THREE.Mesh(new THREE.PlaneGeometry(2.8,3.7,1,1),new THREE.MeshStandardMaterial({color:0xe1e3df,side:THREE.DoubleSide,roughness:.9}));sail.position.set(.95,3.8,.03);sail.rotation.y=-.12;boat.add(sail);
+ const sail2=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.8),new THREE.MeshStandardMaterial({color:0xc5d1dc,side:THREE.DoubleSide}));sail2.position.set(-1.25,3.5,-.02);sail2.rotation.y=Math.PI;boat.add(sail2);
+ // Name plate
+ const plate=new THREE.Mesh(new THREE.BoxGeometry(2.6,.34,.09),makeMat(0x2b1d17));plate.position.set(0,.83,1.04);boat.add(plate);
+ // Lantern
+ const lantern=new THREE.Group();let base=new THREE.Mesh(new THREE.CylinderGeometry(.17,.2,.12,8),makeMat(0x9c7540));lantern.add(base);let glow=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),new THREE.MeshBasicMaterial({color:0xffd98a}));glow.position.y=.2;lantern.add(glow);let llight=new THREE.PointLight(0xffc96d,3,8);llight.position.y=.3;lantern.add(llight);lantern.position.set(1,.8,.55);boat.add(lantern);scene.userData.lantern=lantern;
+ // Anime-style low-poly 3D characters
+ function character(isGirl,name){
+  const g=new THREE.Group(),skin=makeMat(0xf0c8ae),hair=makeMat(isGirl?0x171b2a:0x24212a),cloth=makeMat(isGirl?0x565b7b:0x304d6b),dark=makeMat(0x1b2534),white=makeMat(0xf3f4f5),iris=makeMat(isGirl?0x6b8d9f:0x536d91);
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.8,5,10),cloth);torso.position.y=1.25;torso.castShadow=true;g.add(torso);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.25,8),skin);neck.position.y=1.85;g.add(neck);
+  const face=new THREE.Mesh(new THREE.SphereGeometry(.48,20,16),skin);face.scale.set(.83,1.02,.76);face.position.y=2.3;face.castShadow=true;g.add(face);
+  const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.51,16,12,0,Math.PI*2,0,Math.PI*.65),hair);hairCap.scale.set(1.05,1,.9);hairCap.position.set(0,2.48,-.02);g.add(hairCap);
+  // anime fringe locks
+  for(let j=0;j<3;j++){const lock=new THREE.Mesh(new THREE.ConeGeometry(.15,.58,7),hair);lock.position.set(-.27+j*.25,2.38,.34);lock.rotation.x=.18;lock.rotation.z=(j-1)*-.28;g.add(lock)}
+  if(isGirl){const backHair=new THREE.Mesh(new THREE.SphereGeometry(.49,14,12),hair);backHair.scale.set(1.12,1.45,.62);backHair.position.set(0,1.95,-.26);g.add(backHair)}
+  // eyes facing front
+  for(const x of [-.19,.19]){const eyeW=new THREE.Mesh(new THREE.SphereGeometry(.105,12,10),white);eyeW.scale.set(1,1.2,.35);eyeW.position.set(x,2.31,.355);g.add(eyeW);const eye=new THREE.Mesh(new THREE.SphereGeometry(.064,12,10),iris);eye.position.set(x,2.3,.4);g.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.027,8,8),dark);pupil.position.set(x,2.3,.445);g.add(pupil)}
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(.07,.012,5,12,Math.PI),makeMat(0x8d554f));smile.position.set(0,2.08,.37);smile.rotation.z=Math.PI;g.add(smile);
+  // arms and legs
+  for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.55,4,8),skin);arm.position.set(side*.48,1.3,0);arm.rotation.z=side*-.28;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.52,4,8),dark);leg.position.set(side*.18,.38,0);g.add(leg)}
+  // outfit name plaque
+  const plaque=new THREE.Mesh(new THREE.BoxGeometry(.54,.15,.025),makeMat(0xd6bd88));plaque.position.set(0,1.34,.37);g.add(plaque);
+  const labelCanvas=document.createElement('canvas');labelCanvas.width=256;labelCanvas.height=64;const ctx=labelCanvas.getContext('2d');ctx.fillStyle='#142236';ctx.fillRect(0,0,256,64);ctx.fillStyle='#f5dfb3';ctx.font='bold 38px Arial';ctx.textAlign='center';ctx.fillText(name,128,45);const tex=new THREE.CanvasTexture(labelCanvas);const label=new THREE.Mesh(new THREE.PlaneGeometry(.5,.125),new THREE.MeshBasicMaterial({map:tex,transparent:true}));label.position.set(0,1.34,.39);g.add(label);
+  g.userData.name=name;return g;
+ }
+ const lumo=character(true,'LUMO'),deep=character(false,'DEEP');lumo.position.set(-1.05,.65,.05);deep.position.set(.85,.65,-.05);lumo.scale.setScalar(.82);deep.scale.setScalar(.82);boat.add(lumo,deep);characters=[lumo,deep];
+ // Clouds
+ for(let i=0;i<10;i++){const cloud=new THREE.Group();for(let j=0;j<5;j++){let puff=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshStandardMaterial({color:0x253448,roughness:1,transparent:true,opacity:.8}));puff.scale.set(1.3,.65,.75);puff.position.set((j-2)*1.15,Math.random()*.4,0);cloud.add(puff)}cloud.position.set((Math.random()-.5)*38,9+Math.random()*4,-10-Math.random()*30);scene.add(cloud);stormClouds.push(cloud)}
+ // Rain particles
+ const rainCount=1100, rainGeo=new THREE.BufferGeometry(), rainPos=new Float32Array(rainCount*3);for(let i=0;i<rainCount;i++){rainPos[i*3]=(Math.random()-.5)*45;rainPos[i*3+1]=Math.random()*20;rainPos[i*3+2]=(Math.random()-.5)*40}rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xb8d6ef,size:.045,transparent:true,opacity:0}));scene.add(rain);scene.userData.rain=rain;
+ // lightning
+ const lightning=new THREE.PointLight(0xd9e9ff,0,90);lightning.position.set(1,12,-10);scene.add(lightning);scene.userData.lightning=lightning;
+ // Interactive star target
+ const star=new THREE.Mesh(new THREE.SphereGeometry(.3,12,12),new THREE.MeshBasicMaterial({color:0xffe4a6}));star.position.set(3,8,-13);starGroup.add(star);scene.userData.specialStar=star;
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ canvas.addEventListener('pointerdown',e=>{drag.on=true;drag.x=e.clientX;drag.y=e.clientY;drag.rx=camera.position.x;drag.ry=camera.position.y;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',e=>{if(drag.on){camera.position.x=drag.rx-(e.clientX-drag.x)*.018;camera.position.y=Math.max(2,Math.min(12,drag.ry+(e.clientY-drag.y)*.015));camera.lookAt(0,1,0)}});
+ canvas.addEventListener('pointerup',()=>drag.on=false);
+ canvas.addEventListener('wheel',e=>{camera.position.z=Math.max(8,Math.min(22,camera.position.z+e.deltaY*.012));camera.lookAt(0,1,0)},{passive:true});
+ canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);if(raycaster.intersectObject(star).length){toast('Shuktara: A little light can guide without owning the sky.')}})
+ window.addEventListener('resize',resize3D);animate3D();
+}
+function resize3D(){if(!renderer)return;const c=$('world');renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix()}
+let stormOn=false,weatherIndex=0;
+function setWeather(index){if(!scene)return;stormOn=index===4;const rain=scene.userData.rain;rain.material.opacity=stormOn?.72:0;scene.fog.density=index===6?.04:index===4?.032:.018;scene.background=new THREE.Color(index===4?0x111c2c:index===8?0x8d765e:0x071626);scene.userData.lightning.intensity=0;scene.userData.beam.intensity=index>=6?90:35;$('weatherLabel').textContent=chapters[index].weather;stormClouds.forEach((c,i)=>{c.visible=index===3||index===4||index===5;c.position.x=(i-5)*4+(index===4?Math.sin(i)*2:0)});scene.userData.lantern.children[1].material.color.set(index===4?0xffe1a1:0xffc96d)}
+function animate3D(){requestAnimationFrame(animate3D);if(!renderer||!scene)return;const t=clock.getElapsedTime();if(water){const a=water.geometry.attributes.position,base=water.userData.base;for(let i=0;i<a.count;i++){const x=base[i*3],z=base[i*3+2];a.array[i*3+1]=Math.sin(x*.32+t*1.15)*.12+Math.cos(z*.25+t*.8)*.1+(stormOn?Math.sin(x*.8+t*2)*.18:0)}a.needsUpdate=true;water.geometry.computeVertexNormals()}
+ boat.position.y=.18+Math.sin(t*1.5)*.12;boat.rotation.z=Math.sin(t*.8)*(stormOn?.08:.018);boat.rotation.x=Math.cos(t*1.1)*(stormOn?.055:.012);characters.forEach((c,i)=>{c.rotation.z=Math.sin(t*1.8+i)*.025;c.position.y=.65+Math.sin(t*2+i)*.025});
+ const rain=scene.userData.rain;if(rain.material.opacity>0){const p=rain.geometry.attributes.position;for(let i=0;i<p.count;i++){p.array[i*3+1]-=.32;if(p.array[i*3+1]<0)p.array[i*3+1]=20}p.needsUpdate=true}
+ const lightning=scene.userData.lightning;if(stormOn){const phase=t%6;lightning.intensity=(phase>2.1&&phase<2.27)||(phase>2.4&&phase<2.48)?65:0}else lightning.intensity=0;
+ starGroup.rotation.y=Math.sin(t*.1)*.025;scene.userData.lantern.children[2].intensity=2.4+Math.sin(t*5)*.5;
+ renderer.render(scene,camera)}
+function showChapter(i){current=Math.max(0,Math.min(9,i));const c=chapters[current];$('chapterNumber').textContent=`CHAPTER ${String(current+1).padStart(2,'0')} / 10`;$('progressBar').style.width=((current+1)*10)+'%';$('chapterSub').textContent=c.sub;$('chapterTitle').textContent=c.title;$('storyText').innerHTML=c.text.map(p=>`<p>${p}</p>`).join('');$('quote').textContent=c.quote;$('count').textContent=String(current+1).padStart(2,'0')+'/10';$('features').innerHTML='';$('featurePanel').classList.remove('show');$('featurePanel').textContent='';$('teluguPanel').classList.remove('show');$('teluguLetter').textContent='';c.features.forEach((f,j)=>{const b=document.createElement('button');b.textContent=f;b.onclick=()=>featureAction(f,current,j);$('features').appendChild(b)});$('prev').disabled=current===0;$('prev').style.opacity=current===0?.45:1;$('next').textContent=current===9?'BACK TO THE STARS':'NEXT CHAPTER';setWeather(current);$('experience').scrollIntoView({behavior:'smooth',block:'start'})}
+function featureAction(name,chapter,j){let msg='';
+ if(name.includes('letter')){$('teluguLetter').textContent=letter;$('teluguPanel').classList.add('show');$('teluguPanel').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(name.includes('Bottle'))msg='A message inside: “When the water changes, pause and look carefully. You do not have to solve everything in one moment. Clear words and thoughtful choices can help you find the next step.”';
+ else if(name.includes('Shuktara')||name.includes('star')||name.includes('wish'))msg='Shuktara shines quietly. It is a reminder that guidance can be gentle: it can help us see, while leaving the choice of direction in our hands.';
+ else if(name.includes('lantern')||name.includes('Light'))msg='The lantern glows. Its light does not remove the night; it helps the travellers see what is around them.';
+ else if(name.includes('repair')||name.includes('Inspect'))msg='They inspect the boat together. They repair what is safe and possible, and recognise when a skilled hand or a different plan is needed.';
+ else if(name.includes('lock'))msg='A boat kept forever at the shore never discovers the sea. Safety matters, but so do purpose, preparation, and the freedom to choose a sensible journey.';
+ else if(name.includes('sink'))msg='The possibility of sinking is a reason to prepare, check the weather, and make careful decisions—not a reason to pretend that risk can never be managed.';
+ else if(name.includes('sail'))msg='They check the ropes and sail, share the work, and make sure the boat is ready before moving ahead.';
+ else if(name.includes('route')||name.includes('map')||name.includes('coast'))msg='The map shows three choices: continue when conditions are safe, pause when they are uncertain, or change course when the sea becomes dangerous. A wise journey can include all three.';
+ else if(name.includes('LUMO'))msg='LUMO: “I want us to speak honestly, listen carefully, and respect each other’s choices. That is more meaningful than making impossible promises.”';
+ else if(name.includes('DEEP'))msg='DEEP: “Questions are welcome here. We can think things through instead of assuming we already know every answer.”';
+ else if(name.includes('sunrise'))msg='The sunrise spreads over the water. Yesterday’s storm becomes a lesson, not the whole story.';
+ else if(name.includes('Meet'))msg=name==='Meet LUMO'?'LUMO — thoughtful, curious, and ready to learn the sea. Her outfit carries her name.':'DEEP — observant, determined, and full of questions. His outfit carries his name.';
+ else msg='A small reminder: care, trust, communication, and personal choice belong together.';
+ $('featurePanel').textContent=msg;$('featurePanel').classList.add('show')}
+$('next').onclick=()=>{if(current===9){$('hero').style.display='grid';$('experience').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}else showChapter(current+1)};
+$('prev').onclick=()=>showChapter(current-1);
+function openChapters(){$('chapterList').innerHTML='';chapters.forEach((c,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' — '+c.title;b.onclick=()=>{$('chapterModal').style.display='none';showChapter(i)};$('chapterList').appendChild(b)});$('chapterModal').style.display='grid'}
+$('chaptersBtn').onclick=openChapters;$('closeModal').onclick=()=>$('chapterModal').style.display='none';
+$('mapBtn').onclick=()=>{if($('experience').style.display==='none')start();openChapters();toast('Choose a destination on your journey map.')};
+$('chapterModal').addEventListener('click',e=>{if(e.target.id==='chapterModal')$('chapterModal').style.display='none'});
+// Hero canvas fallback animation: moon, particles and flowing wave lines.
+(function heroMotion(){const c=$('heroCanvas'),ctx=c.getContext('2d');let w,h,t=0,pts=[];function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;pts=Array.from({length:95},()=>({x:Math.random()*w,y:Math.random()*h*.75,r:Math.random()*1.8+.4,p:Math.random()*6}))}resize();addEventListener('resize',resize);function draw(){t+=.008;ctx.clearRect(0,0,w,h);for(const p of pts){ctx.globalAlpha=.25+.5*Math.abs(Math.sin(t+p.p));ctx.fillStyle='#e7f2ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;const mx=w*.78,my=h*.2,rad=Math.min(w,h)*.055;const g=ctx.createRadialGradient(mx-rad*.3,my-rad*.3,1,mx,my,rad);g.addColorStop(0,'#fff');g.addColorStop(1,'#b9cde0');ctx.fillStyle=g;ctx.shadowBlur=35;ctx.shadowColor='#d4e8ff';ctx.beginPath();ctx.arc(mx,my,rad,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;for(let j=0;j<5;j++){ctx.beginPath();for(let x=0;x<=w;x+=8){const y=h*.73+j*23+Math.sin(x*.006+t*2+j)*7+Math.sin(x*.012-t+j)*3;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle='rgba(174,211,237,.18)';ctx.lineWidth=2;ctx.stroke()}requestAnimationFrame(draw)}draw()})();
+</script>
+</body></html>
